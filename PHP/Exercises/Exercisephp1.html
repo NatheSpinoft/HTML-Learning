@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Time Menu</title>
+    <link rel="stylesheet" href="Exercisephp1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+<!--  UPPER NAVIGATION -->
+    <div class="upper-nav">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Specials</a></li>
+        </ul>
+        <div class="cart-container">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div> 
+           
+            <div class="search-container">
+                <button id="clear-cart">Clear Cart</button>   
+            <input type="text" id="search">
+            <button id="search-submit">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+    </div>
+<!-- SIDE NAVIAGATION -->
+    <div class="navigation-container">
+        <div class="side-nav">
+            <div class="image-container">
+                <img src="Pizza.jpg" alt="Pizza Pepperoni">
+                <div class="image-overlay">PizzaTown</div>
+                <p>test</p>
+            </div>
+        </div>
+<!-- MAIN NAVIGATION -->
+        <div class="main-nav">
+            <div class="card-container">
+                <div class="card-customize">
+                    <img src="Pizza.jpg">
+                        <div class="card-content">
+                            <h1>Pepperoni Pizza</h1>
+                            <p> Classic Peppereni, with new york style pepperoni</p>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+
+                </div>
+                <div class="card-customize">
+                    <img src="Pizza.jpg">
+                        <div class="card-content">
+                            <h1>Hawaiian Pizza</h1>
+                            <p> Hawaiian pizza with fresh pinapples and pepperoni</p>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+
+                </div>
+                <div class="card-customize">
+                    <img src="Pizza.jpg">
+                        <div class="card-content">
+                            <h1>Vegetarian Pizza</h1>
+                            <p> Fresh peppers and basil, with sundried tomatoes</p>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+
+                </div>
+            </div>
+            <table>
+                <tr>
+                    <td><strong>Pizza</strong></td>
+                    <td><strong>Small</strong></td>
+                    <td><strong>Medium</strong></td>
+                    <td><strong>Large</strong></td>
+                </tr>
+                <tr>
+                    <td>Pepporoni</td>
+                    <td>$11.99</td>
+                    <td>$14.99</td>
+                    <td>$17.99</td>
+                </tr>
+                <tr>
+                    <td>Meat Lovers</td>
+                    <td>$13.99</td>
+                    <td>$17.99</td>
+                    <td>$20.99</td>
+                </tr>
+                <tr>
+                    <td>Vegeterian</td>
+                    <td>$9.99</td>
+                    <td>$12.99</td>
+                    <td>$15.99</td>
+                </tr>
+                <tr>
+                    <td>Hawaiian</td>
+                    <td>$10.99</td>
+                    <td>$13.99</td>
+                    <td>$16.99</td>
+                </tr>
+
+            </table>
+            
+        </div>
+    </div>
+    <script>
+
+let cartCount = localStorage.getItem('cartCount') ? parseInt(localStorage.getItem('cartCount')) : 0;
+
+// Function to update cart count on UI and save to Local Storage
+function updateCartCount() {
+    document.getElementById('cart-count').textContent = cartCount;
+    localStorage.setItem('cartCount', cartCount);
+}
+
+// Set initial cart count on page load
+updateCartCount();
+
+// Add event listeners to all "Add to Cart" buttons
+document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', () => {
+        cartCount++;  // Increment count
+        updateCartCount();  // Update UI and save to Local Storage
+    });
+});
+
+document.getElementById('clear-cart').addEventListener('click', () => {
+    cartCount = 0;
+    updateCartCount();
+});
+
+
+
+    </script>
+</body>
+</html>
